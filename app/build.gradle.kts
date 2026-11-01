@@ -36,6 +36,7 @@ dependencies {
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
+    implementation(libs.graphics.shapes)
     implementation(libs.material)
     annotationProcessor(libs.room.compiler)
     implementation(libs.room.runtime)

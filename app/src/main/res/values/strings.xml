@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">LogBoard</string>
+    <string-array name="player_names">
+        <item>John Kaisen</item>
+        <item>Tom</item>
+        <item>Allen</item>
+        <item>Andrei</item>
+        <item>Mason</item>
+        <item>Alex</item>
+        <item>Ryan</item>
+        <item>Zack</item>
+    </string-array>
 </resources>
