@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">LogBoard</string>
+
+    <!-- Names for players -->
     <string-array name="player_names">
         <item>John Kaisen</item>
         <item>Tom</item>
@@ -10,4 +12,30 @@
         <item>Ryan</item>
         <item>Zack</item>
     </string-array>
+
+    <!-- Names for Leaderboard -->
+    <string-array name="leaderboard">
+        <item>1.  John Kaisen — 23 wins</item>
+        <item>2.  Tom — 20 wins</item>
+        <item>3.  Allen — 18 wins</item>
+        <item>4.  Andrei — 15 wins</item>
+        <item>5.  Mason — 11 wins</item>
+        <item>6.  Alex — 7 wins</item>
+        <item>7.  Ryan — 4 wins</item>
+        <item>8.  Zack — 2 wins</item>
+        <item>9.  Pablo — 1 win</item>
+    </string-array>
+
+    <!-- Games played and wins -->
+    <string-array name="profile_game_wins">
+        <item>Catan — 5</item>
+        <item>MTG — 4</item>
+        <item>Snakes and Ladders — 4</item>
+        <item>Scrabble — 3</item>
+        <item>Mini Golf — 3</item>
+        <item>Monopoly — 2</item>
+        <item>Exploding Kittens — 2</item>
+        <item>Table Tennis — 0</item>
+    </string-array>
+
 </resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_games"
+        android:icon="@drawable/ic_outline_gamepad_24"
+        android:title="Games" />
+
+    <item
+        android:id="@+id/nav_players"
+        android:icon="@drawable/ic_baseline_person_24"
+        android:title="Players" />
+
+    <item
+        android:id="@+id/nav_instructions"
+        android:icon="@drawable/ic_outline_build_circle_24"
+        android:title="Instructions" />
+
+</menu>
