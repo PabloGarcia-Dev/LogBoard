@@ -50,7 +50,7 @@
                 android:layout_height="110dp"
                 android:background="@drawable/bg_tile"
                 android:padding="12dp"
-                android:src="@drawable/ic_mtg"
+                android:src="@drawable/ic_mtg_logo"
                 android:contentDescription="Magic: the Gathering" />
 
         </LinearLayout>

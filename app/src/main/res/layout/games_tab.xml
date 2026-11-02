@@ -48,7 +48,7 @@
                 android:layout_height="120dp"
                 android:background="@drawable/bg_tile"
                 android:padding="12dp"
-                android:src="@drawable/ic_catan"
+                android:src="@drawable/ic_catan_logo"
                 android:contentDescription="Catan" />
 
             <TextView
@@ -91,7 +91,7 @@
                     android:layout_height="120dp"
                     android:background="@drawable/bg_tile"
                     android:padding="12dp"
-                    android:src="@drawable/ic_mtg"
+                    android:src="@drawable/ic_mtg_logo"
                     android:contentDescription="Epic Super Cool Magic Game" />
 
                 <TextView
@@ -115,7 +115,7 @@
                     android:layout_height="120dp"
                     android:background="@drawable/bg_tile"
                     android:padding="12dp"
-                    android:src="@drawable/ic_mtg"
+                    android:src="@drawable/ic_mtg_logo"
                     android:contentDescription="Not So Epic Magic Game" />
 
                 <TextView

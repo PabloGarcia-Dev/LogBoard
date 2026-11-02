@@ -49,6 +49,7 @@
         <EditText
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:layout_weight="1"
             android:hint="Search"
             android:inputType="text" />
