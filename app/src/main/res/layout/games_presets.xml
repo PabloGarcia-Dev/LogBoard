@@ -92,7 +92,7 @@
             android:layout_marginBottom="12dp"
             android:background="#BDBDBD" />
 
-        <!-- Pro and Beginner go here -->
+        <!-- Pro and Beginner go below this point for the future development-->
 
     </LinearLayout>
 
