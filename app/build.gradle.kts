@@ -38,6 +38,7 @@ dependencies {
     implementation(libs.constraintlayout)
     implementation(libs.graphics.shapes)
     implementation(libs.material)
+    implementation(libs.recyclerview)
     annotationProcessor(libs.room.compiler)
     implementation(libs.room.runtime)
     testImplementation(libs.junit)
