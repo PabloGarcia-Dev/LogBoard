@@ -50,4 +50,12 @@ public class Instructions {
     public void setGameID(int gameID) {
         this.gameID = gameID;
     }
+
+    public int getInstructionsID() {
+        return instructionsID;
+    }
+
+    public void setInstructionsID(int instructionsID) {
+        this.instructionsID = instructionsID;
+    }
 }
