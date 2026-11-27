@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface PlayerDAO {
     @Insert
-    void inserPlayer(Player player);
+    void insertPlayer(Player player);
     @Update
     void updatePlayer(Player player);
     @Delete
