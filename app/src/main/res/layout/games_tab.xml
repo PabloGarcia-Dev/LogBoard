@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -39,31 +39,20 @@
             android:textSize="26sp"
             android:textStyle="bold" />
 
-        <!-- Catan -->
-        <LinearLayout
-            android:layout_width="120dp"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvFavorites"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="24dp"
+            android:clipToPadding="false" />
+
+        <TextView
+            android:id="@+id/tvNoFavorites"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
-            android:orientation="vertical"
-            android:gravity="center_horizontal">
-
-            <ImageView
-                android:layout_width="120dp"
-                android:layout_height="120dp"
-                android:background="@drawable/bg_tile"
-                android:padding="12dp"
-                android:src="@drawable/ic_catan_logo"
-                android:contentDescription="Catan" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Catan"
-                android:textColor="@color/lb_navy"
-                android:textStyle="bold"
-                android:gravity="center" />
-
-        </LinearLayout>
+            android:text="Long-press a game to add it to your favorites"
+            android:textColor="#9E9E9E" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -76,62 +65,38 @@
             android:textSize="26sp"
             android:textStyle="bold" />
 
-        <LinearLayout
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvResume"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="24dp"
+            android:clipToPadding="false" />
+
+        <TextView
+            android:id="@+id/tvNoResume"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
-            android:orientation="horizontal">
+            android:text="No games in progress"
+            android:textColor="#9E9E9E" />
 
-            <!-- Tile: Epic Super Cool Magic Game -->
-            <LinearLayout
-                android:layout_width="120dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="32dp"
-                android:orientation="vertical"
-                android:gravity="center_horizontal">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:text="All Games"
+            android:textColor="@color/lb_navy"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
-                <ImageView
-                    android:layout_width="120dp"
-                    android:layout_height="120dp"
-                    android:background="@drawable/bg_tile"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_mtg_logo"
-                    android:contentDescription="Epic Super Cool Magic Game" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Epic Super Cool Magic Game"
-                    android:textColor="@color/lb_navy"
-                    android:textStyle="bold"
-                    android:gravity="center" />
-            </LinearLayout>
-
-            <!-- Tile: Not So Epic Magic Game -->
-            <LinearLayout
-                android:layout_width="120dp"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal">
-
-                <ImageView
-                    android:layout_width="120dp"
-                    android:layout_height="120dp"
-                    android:background="@drawable/bg_tile"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_mtg_logo"
-                    android:contentDescription="Not So Epic Magic Game" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Not So Epic Magic Game"
-                    android:textColor="@color/lb_navy"
-                    android:textStyle="bold"
-                    android:gravity="center" />
-            </LinearLayout>
-
-        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAllGames"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="24dp"
+            android:nestedScrollingEnabled="false" />
 
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>
