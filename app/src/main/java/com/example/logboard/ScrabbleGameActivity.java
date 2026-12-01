@@ -37,9 +37,17 @@ public class ScrabbleGameActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.games_scrabble);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+        View rootView = findViewById(R.id.main);
+
+        int originalLeft = rootView.getPaddingLeft();
+        int originalTop = rootView.getPaddingTop();
+        int originalRight = rootView.getPaddingRight();
+        int originalBottom = rootView.getPaddingBottom();
+
+        ViewCompat.setOnApplyWindowInsetsListener(rootView, (view, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            view.setPadding(originalLeft + systemBars.left, originalTop + systemBars.top, originalRight + systemBars.right, originalBottom + systemBars.bottom);
+
             return insets;
         });
 

@@ -39,7 +39,10 @@ public class GamesFragment extends Fragment {
         tvNoResume = view.findViewById(R.id.tvNoResume);
         rvFavorites.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
         rvResume.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
-        rvAllGames.setLayoutManager(new GridLayoutManager(requireContext(), 2));
+
+        // Better Column looks
+        int columnCount = getResources().getInteger(R.integer.games_grid_columns);
+        rvAllGames.setLayoutManager(new GridLayoutManager(requireContext(), columnCount));
     }
 
     // Load all sections of the games tab (favorites, resume, all games)

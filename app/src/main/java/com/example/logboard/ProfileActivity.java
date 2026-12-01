@@ -2,6 +2,7 @@ package com.example.logboard;
 
 import androidx.appcompat.app.AlertDialog;
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -36,12 +37,14 @@ public class ProfileActivity extends AppCompatActivity {
         View rootView = findViewById(R.id.main);
         View header = findViewById(R.id.llProfileHeader);
         int headerTopPadding = header.getPaddingTop();
+        int headerLeftPadding = header.getPaddingLeft();
 
+        // Set padding based on system bars
         ViewCompat.setOnApplyWindowInsetsListener(rootView, (view, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            view.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
 
-            header.setPadding(header.getPaddingLeft(), headerTopPadding + systemBars.top, header.getPaddingRight(), header.getPaddingBottom());
+            view.setPadding(0, 0, systemBars.right, systemBars.bottom);
+            header.setPadding(headerLeftPadding + systemBars.left, headerTopPadding + systemBars.top, header.getPaddingRight(), header.getPaddingBottom());
 
             return insets;
         });
@@ -65,7 +68,14 @@ public class ProfileActivity extends AppCompatActivity {
         float cornerRadius = 32 * getResources().getDisplayMetrics().density;
 
         // Set the corners of the header background
-        headerBackground.setCornerRadii(new float[]{0, 0, 0, 0, cornerRadius, cornerRadius, cornerRadius, cornerRadius});
+        boolean isLandscape = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+
+        if(isLandscape){
+            headerBackground.setCornerRadii(new float[]{0, 0, cornerRadius, cornerRadius, cornerRadius, cornerRadius, 0, 0});
+        }
+        else{
+            headerBackground.setCornerRadii(new float[]{0, 0, 0, 0, cornerRadius, cornerRadius, cornerRadius, cornerRadius});
+        }
 
         header.setBackground(headerBackground);
 
