@@ -8,9 +8,11 @@ public class GameScreens{
 
     public static Intent createIntent(Context context, String gameType, int roundID) {
         Class<?> screenClass = null; // holds a reference to a class itself
-        // Each game's Activity gets added here as we build it
 
+        // Note for Zack: Each game's Activity gets added here as we build it
         if(gameType.equals(Game.TYPE_MTG)) screenClass = MtgGameActivity.class;
+
+        if (gameType.equals(Game.TYPE_MINI_GOLF)) screenClass = MiniGolfGameActivity.class;
 
         if(screenClass == null) return null;
 

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="72dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical">
+
+    <View
+        android:id="@+id/viewPlayerColor"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:background="@drawable/bg_circle" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvPlayerName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Player"
+            android:textColor="@color/lb_navy"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Total: 0"
+            android:textColor="#9E9E9E" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btnDecrease"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_back_button"
+        android:gravity="center"
+        android:text="−"
+        android:textColor="@color/lb_navy"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvStrokes"
+        android:layout_width="56dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="0"
+        android:textColor="@color/lb_navy"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/btnIncrease"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_back_button"
+        android:gravity="center"
+        android:text="+"
+        android:textColor="@color/lb_navy"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
