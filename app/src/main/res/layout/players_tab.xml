@@ -23,6 +23,7 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/btnAddPlayer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
@@ -47,6 +48,7 @@
 
     <!-- Podium: 2nd, 1st, 3rd -->
     <LinearLayout
+        android:id="@+id/llPodium"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
@@ -57,6 +59,7 @@
 
         <!-- 2nd place -->
         <LinearLayout
+            android:id="@+id/llSecondPlace"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -66,7 +69,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Allen"
+                android:id="@+id/tvSecondName"
                 android:textColor="@color/lb_navy"
                 android:textStyle="bold" />
 
@@ -83,6 +86,7 @@
 
         <!-- 1st place -->
         <LinearLayout
+            android:id="@+id/llFirstPlace"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -92,7 +96,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="John Kaisen"
+                android:id="@+id/tvFirstName"
                 android:textColor="@color/lb_navy"
                 android:textStyle="bold" />
 
@@ -109,6 +113,7 @@
 
         <!-- 3rd place -->
         <LinearLayout
+            android:id="@+id/llThirdPlace"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -118,7 +123,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tom"
+                android:id="@+id/tvThirdName"
                 android:textColor="@color/lb_navy"
                 android:textStyle="bold" />
 
@@ -145,12 +150,21 @@
         android:textSize="26sp"
         android:textStyle="bold" />
 
-    <ListView
+    <TextView
+        android:id="@+id/tvNoPlayers"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:text="No players yet. Tap Add Player + to create one."
+        android:textColor="#9E9E9E" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvLeaderboard"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
         android:layout_weight="1"
-        android:entries="@array/leaderboard"
+        android:layout_marginTop="8dp"
         android:paddingStart="24dp"
         android:paddingEnd="24dp" />
 

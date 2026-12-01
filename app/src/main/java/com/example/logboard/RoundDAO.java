@@ -24,4 +24,9 @@ public interface RoundDAO{
 
     @Query("SELECT * FROM Round WHERE completed = 0 ORDER BY dateStarted DESC")
     List<Round> getUnfinishedRounds();
+
+    // DAO for RoundStat entity
+    @Query("DELETE FROM Round WHERE completed = 0 AND roundID IN " +
+            "(SELECT roundID FROM RoundStat WHERE playerID = :playerID)")
+    void deleteUnfinishedRoundsWithPlayer(int playerID);
 }
