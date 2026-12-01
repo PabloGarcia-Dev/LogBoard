@@ -10,12 +10,14 @@ public class GameScreens{
         Class<?> screenClass = null; // holds a reference to a class itself
         // Each game's Activity gets added here as we build it
 
-        if(screenClass == null){
-            return null;
-        }
+        if(gameType.equals(Game.TYPE_MTG)) screenClass = MtgGameActivity.class;
+
+        if(screenClass == null) return null;
 
         Intent intent = new Intent(context, screenClass);
         intent.putExtra(EXTRA_ROUND_ID, roundID);
+
+
 
         return intent;
     }
