@@ -1,6 +1,7 @@
 package com.example.logboard;
 
 import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -23,6 +24,9 @@ public class ScorePlayerAdapter extends RecyclerView.Adapter<ScorePlayerAdapter.
     private final List<RoundStat> roundStats;
     private final int targetScore;
     private final OnPlayerTapped onPlayerTapped;
+
+    // Scrabble
+    private int highlightedIndex = -1;
 
     // Constructor
     public ScorePlayerAdapter(List<Player> players, List<RoundStat> roundStats, int targetScore, OnPlayerTapped onPlayerTapped){
@@ -68,10 +72,19 @@ public class ScorePlayerAdapter extends RecyclerView.Adapter<ScorePlayerAdapter.
         holder.viewPlayerColor.setBackgroundTintList(playerColor);
         holder.tvTotal.setText(String.valueOf(total));
 
-        // Set progress bar
-        holder.progressTarget.setMax(targetScore);
-        holder.progressTarget.setProgress(Math.min(total, targetScore));
-        holder.progressTarget.setProgressTintList(playerColor);
+        // Set progress bar visibility and progress bar values
+        if(targetScore > 0){
+            holder.progressTarget.setVisibility(View.VISIBLE);
+            holder.progressTarget.setMax(targetScore);
+            holder.progressTarget.setProgress(Math.min(total, targetScore));
+            holder.progressTarget.setProgressTintList(playerColor);
+        }
+        else{
+            holder.progressTarget.setVisibility(View.GONE);
+        }
+
+        holder.itemView.setBackgroundColor(
+                position == highlightedIndex ? 0x2298C1D9 : Color.TRANSPARENT);
 
         // Set click listener
         holder.itemView.setOnClickListener(clickedView -> onPlayerTapped.onPlayerTapped(holder.getBindingAdapterPosition()));
@@ -81,5 +94,10 @@ public class ScorePlayerAdapter extends RecyclerView.Adapter<ScorePlayerAdapter.
     @Override
     public int getItemCount() {
         return players.size();
+    }
+
+    public void setHighlightedIndex(int playerIndex){
+        highlightedIndex = playerIndex;
+        notifyDataSetChanged();
     }
 }

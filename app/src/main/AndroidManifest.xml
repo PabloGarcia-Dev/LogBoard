@@ -37,8 +37,13 @@
             android:name=".DominoGameActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
-        <activity android:name=".UnoGameActivity" android:exported="false" />
+        <activity
+            android:name=".UnoGameActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ScrabbleGameActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
