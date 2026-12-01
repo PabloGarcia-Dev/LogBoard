@@ -1,5 +1,6 @@
 package com.example.logboard;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -75,6 +76,8 @@ public class PlayersFragment extends Fragment{
     }
 
     private void openProfile(Player player){
-        Toast.makeText(requireContext(), "Profile: " + player.name, Toast.LENGTH_SHORT).show();  // temporary
+        Intent intent = new Intent(requireContext(), ProfileActivity.class);
+        intent.putExtra(ProfileActivity.EXTRA_PLAYER_ID, player.playerID);
+        startActivity(intent);
     }
 }
