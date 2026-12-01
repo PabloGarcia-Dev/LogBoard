@@ -1,5 +1,6 @@
 package com.example.logboard;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -95,12 +96,22 @@ public class GamesFragment extends Fragment {
     }
 
     // Start a new game
-    private void startNewGame(Game game) {
-        Toast.makeText(requireContext(), "Start " + game.gameName, Toast.LENGTH_SHORT).show();
+    private void startNewGame(Game game){
+        Intent intent = new Intent(requireContext(), PlayerSelectActivity.class);
+        intent.putExtra(PlayerSelectActivity.EXTRA_GAME_ID, game.gameID);
+        startActivity(intent);
     }
 
     // Resume a round
     private void resumeRound(Round round) {
-        Toast.makeText(requireContext(), "Resume " + round.roundName, Toast.LENGTH_SHORT).show();
+        Game game = database.gameDAO().getGame(round.gameID);
+        Intent gameIntent = GameScreens.createIntent(requireContext(), game.gameType, round.roundID);
+
+        if(gameIntent != null){
+            startActivity(gameIntent);
+        }
+        else{
+            Toast.makeText(requireContext(), game.gameName + " screen coming soon", Toast.LENGTH_SHORT).show(); // Placeholder for coming soon screen
+        }
     }
 }

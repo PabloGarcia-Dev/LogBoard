@@ -23,4 +23,7 @@ public interface PlayerDAO{
 
     @Query("SELECT COUNT(*) FROM Player WHERE name = :name COLLATE NOCASE")
     int countPlayersNamed(String name); // Count players with the same name (case-insensitive)
+
+    @Query("SELECT playerColor FROM Player")
+    List<Integer> getAllPlayerColors();
 }

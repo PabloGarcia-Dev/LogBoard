@@ -1,0 +1,22 @@
+package com.example.logboard;
+
+import android.content.Context;
+import android.content.Intent;
+
+public class GameScreens{
+    public static final String EXTRA_ROUND_ID = "roundID";
+
+    public static Intent createIntent(Context context, String gameType, int roundID) {
+        Class<?> screenClass = null; // holds a reference to a class itself
+        // Each game's Activity gets added here as we build it
+
+        if(screenClass == null){
+            return null;
+        }
+
+        Intent intent = new Intent(context, screenClass);
+        intent.putExtra(EXTRA_ROUND_ID, roundID);
+
+        return intent;
+    }
+}

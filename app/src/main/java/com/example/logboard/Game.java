@@ -30,4 +30,15 @@ public class Game{
         this.fullInstructions = fullInstructions;
         this.iconName = iconName;
     }
+
+    // Player Limits per game
+    public int getMinPlayers(){
+        if(gameType.equals(TYPE_MINI_GOLF)) return 1;
+        return 2;
+    }
+
+    public int getMaxPlayers(){
+        if(gameType.equals(TYPE_DOMINO) || gameType.equals(TYPE_SCRABBLE)) return 4;
+        return 6;
+    }
 }

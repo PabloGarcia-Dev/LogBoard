@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -9,36 +10,39 @@
     android:paddingBottom="24dp">
 
     <TextView
+        android:id="@+id/btnBack"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:gravity="center_vertical"
         android:background="@drawable/bg_back_button"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
-        android:paddingTop="4dp"
-        android:paddingBottom="4dp"
         android:text="← Back"
         android:textColor="@color/lb_navy"
         android:textSize="18sp"
         android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/tvGameName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
-        android:text="Number of Players: 6"
-        android:textColor="@color/lb_navy"
-        android:textSize="26sp"
+        android:text="Game"
+        android:textColor="@color/lb_orange"
+        android:textSize="32sp"
         android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/tvSelectionCount"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Select Profiles (1/6 selected)"
+        android:text="Select Players (0 selected)"
         android:textColor="@color/lb_navy"
         android:textSize="18sp" />
 
-    <!-- Search + Add Players row -->
+    <!-- Search + Add Player row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -47,36 +51,39 @@
         android:gravity="center_vertical">
 
         <EditText
+            android:id="@+id/etSearch"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:minHeight="48dp"
             android:layout_weight="1"
+            android:minHeight="48dp"
             android:hint="Search"
             android:inputType="text" />
 
         <TextView
+            android:id="@+id/btnAddPlayer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
             android:background="@drawable/bg_back_button"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:text="Add Players +"
+            android:text="Add Player +"
             android:textColor="@color/lb_navy"
             android:textStyle="bold" />
 
     </LinearLayout>
 
-    <ListView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvPlayers"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="12dp"
-        android:entries="@array/player_names" />
+        android:layout_marginTop="12dp" />
 
     <TextView
+        android:id="@+id/btnPlay"
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_marginTop="12dp"
