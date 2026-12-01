@@ -66,21 +66,56 @@
             android:orientation="vertical"
             android:gravity="center_horizontal">
 
+            <!-- Avatar -->
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/tvSecondName"
+                android:id="@+id/tvSecondInitial"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_circle"
+                android:gravity="center"
+                android:text="A"
                 android:textColor="@color/lb_navy"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
+            <!-- Name -->
+            <TextView
+                android:id="@+id/tvSecondName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Name"
+                android:textColor="@color/lb_navy"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- Wins -->
+            <TextView
+                android:id="@+id/tvSecondWins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 wins"
+                android:textColor="#9E9E9E"
+                android:textSize="12sp" />
+
+            <!-- Bar -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
-                android:background="#AFAFAF"
+                android:layout_marginTop="6dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/bg_podium_second"
                 android:gravity="center"
-                android:text="2nd"
-                android:textColor="@color/lb_navy"
-                android:textSize="36sp"
+                android:shadowColor="#55000000"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:text="2"
+                android:textColor="#FFFFFF"
+                android:textSize="40sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -93,25 +128,60 @@
             android:orientation="vertical"
             android:gravity="center_horizontal">
 
+            <!-- Avatar -->
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/tvFirstName"
+                android:id="@+id/tvFirstInitial"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_circle"
+                android:gravity="center"
+                android:text="A"
                 android:textColor="@color/lb_navy"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
+            <!-- Name -->
+            <TextView
+                android:id="@+id/tvFirstName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Name"
+                android:textColor="@color/lb_navy"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- Wins -->
+            <TextView
+                android:id="@+id/tvFirstWins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 wins"
+                android:textColor="#9E9E9E"
+                android:textSize="12sp" />
+
+            <!-- Bar -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="140dp"
-                android:background="#C7A324"
+                android:layout_marginTop="6dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/bg_podium_first"
                 android:gravity="center"
-                android:text="1st"
-                android:textColor="@color/lb_navy"
-                android:textSize="36sp"
+                android:shadowColor="#55000000"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:text="1"
+                android:textColor="#FFFFFF"
+                android:textSize="40sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 3rd place -->
+        <!-- 1st place -->
         <LinearLayout
             android:id="@+id/llThirdPlace"
             android:layout_width="0dp"
@@ -120,21 +190,56 @@
             android:orientation="vertical"
             android:gravity="center_horizontal">
 
+            <!-- Avatar -->
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/tvThirdName"
+                android:id="@+id/tvThirdInitial"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_circle"
+                android:gravity="center"
+                android:text="A"
                 android:textColor="@color/lb_navy"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
+            <!-- Name -->
+            <TextView
+                android:id="@+id/tvThirdName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Name"
+                android:textColor="@color/lb_navy"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- Wins -->
+            <TextView
+                android:id="@+id/tvThirdWins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 wins"
+                android:textColor="#9E9E9E"
+                android:textSize="12sp" />
+
+            <!-- Bar -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="70dp"
-                android:background="#BC6F2E"
+                android:layout_marginTop="6dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/bg_podium_third"
                 android:gravity="center"
-                android:text="3rd"
-                android:textColor="@color/lb_navy"
-                android:textSize="36sp"
+                android:shadowColor="#55000000"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:text="3"
+                android:textColor="#FFFFFF"
+                android:textSize="40sp"
                 android:textStyle="bold" />
         </LinearLayout>
 

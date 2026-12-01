@@ -1,6 +1,7 @@
 package com.example.logboard;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -55,22 +56,29 @@ public class PlayersFragment extends Fragment{
         llPodium.setVisibility(anyoneHasWins ? View.VISIBLE : View.GONE);
 
         // Fill the podium with the top 3 players
-        fillPodiumSpot(root.findViewById(R.id.llFirstPlace), root.findViewById(R.id.tvFirstName), leaderboard, 0);
-        fillPodiumSpot(root.findViewById(R.id.llSecondPlace), root.findViewById(R.id.tvSecondName), leaderboard, 1);
-        fillPodiumSpot(root.findViewById(R.id.llThirdPlace), root.findViewById(R.id.tvThirdName), leaderboard, 2);
+        fillPodiumSpot(root, R.id.llFirstPlace, R.id.tvFirstInitial, R.id.tvFirstName, R.id.tvFirstWins, leaderboard, 0);
+        fillPodiumSpot(root, R.id.llSecondPlace, R.id.tvSecondInitial, R.id.tvSecondName, R.id.tvSecondWins, leaderboard, 1);
+        fillPodiumSpot(root, R.id.llThirdPlace, R.id.tvThirdInitial, R.id.tvThirdName, R.id.tvThirdWins, leaderboard, 2);
     }
 
-    private void fillPodiumSpot(View column, TextView tvName, List<PlayerWithWins> leaderboard, int index){
+    private void fillPodiumSpot(View root, int columnId, int initialId, int nameId, int winsId, List<PlayerWithWins> leaderboard, int index) {
+        View column = root.findViewById(columnId);
+
         if(index < leaderboard.size() && leaderboard.get(index).wins > 0){
             PlayerWithWins entry = leaderboard.get(index);
+            TextView tvInitial = root.findViewById(initialId);
+            TextView tvName = root.findViewById(nameId);
+            TextView tvWins = root.findViewById(winsId);
+
+            tvInitial.setText(entry.player.name.substring(0, 1).toUpperCase());
+            tvInitial.setBackgroundTintList(ColorStateList.valueOf(entry.player.playerColor));
+            tvName.setText(entry.player.name);
+            tvWins.setText(entry.wins + (entry.wins == 1 ? " win" : " wins"));
+
             column.setVisibility(View.VISIBLE);
-
-            // Set the player's name and wins
-            tvName.setText(entry.player.name + "\n" + entry.wins + (entry.wins == 1 ? " win" : " wins"));
-
             column.setOnClickListener(clickedView -> openProfile(entry.player));
         }
-        else{ // Else, make the column invisible
+        else{
             column.setVisibility(View.INVISIBLE);
         }
     }
