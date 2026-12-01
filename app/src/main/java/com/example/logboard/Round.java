@@ -1,37 +1,25 @@
 package com.example.logboard;
 
 import androidx.room.Entity;
+import androidx.room.ForeignKey;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-import java.time.LocalDate;
-
-
-@Entity
-// Represents a specific "Round" being played of a certain Board Game;
-// for example, a "Round" of Catan which we started on Wednesday.
-// Stores the date started and roundID and gameID.
-// PlayerInRound will represent each player in the round, and RoundStat will
-// represent the stats of each player playing in the round.
-public class Round {
-
+// Game entity class for Room database
+@Entity(foreignKeys = @ForeignKey(entity = Game.class, parentColumns = "gameID", childColumns = "gameID", onDelete = ForeignKey.CASCADE), indices = @Index("gameID"))
+public class Round{
     @PrimaryKey(autoGenerate = true)
-    int roundID;
+    public int roundID;
 
-    int gameID; // which game this round corresponds to (e.g. a Round of CATAN/MTG)
-    LocalDate date; // the date created, idk why seems helpful though
-    boolean completed; // whether or not the round is still in-progress!
+    public int gameID;
+    public String roundName;     // from the "Enter Game Name" popup
+    public long dateStarted;     // milliseconds since 1970 (epoch) time stamp
+    public boolean completed;
 
-    // Empty constructor
-    public Round(){}
-
-    public Round(int gameID, LocalDate date, boolean completed)
-    {
+    public Round(int gameID, String roundName, long dateStarted, boolean completed){
         this.gameID = gameID;
-        this.date = date;
+        this.roundName = roundName;
+        this.dateStarted = dateStarted;
         this.completed = completed;
     }
-
 }
-
-
-

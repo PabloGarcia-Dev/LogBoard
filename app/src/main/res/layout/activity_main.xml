@@ -13,13 +13,14 @@
         android:layout_height="98dp"
         android:background="#5DA2CE" />
 
-    <include
-        layout="@layout/instructions_tab"
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragment_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/lb_navy"

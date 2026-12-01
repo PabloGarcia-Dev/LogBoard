@@ -1,21 +1,16 @@
 package com.example.logboard;
 
-import androidx.room.Delete;
+import androidx.room.Dao;
 import androidx.room.Insert;
-import androidx.room.Query;
 import androidx.room.Update;
-
 import java.util.List;
 
+// DAO for RoundStat entity
+@Dao
 public interface RoundStatDAO {
     @Insert
-    void insertRoundStat(RoundStat roundStat);
+    void insertRoundStats(List<RoundStat> roundStats); // Insert a list of round stats
+
     @Update
-    void updateRoundStat(RoundStat roundStat);
-    @Delete
-    void deleteRoundStat(RoundStat roundStat);
-    @Query("SELECT * FROM RoundStat WHERE roundStatID = :roundStatID")
-    Game getRoundStat(int roundStatID);
-    @Query("SELECT * FROM RoundStat")
-    List<RoundStat> getAllRoundStats();
+    void updateRoundStats(List<RoundStat> roundStats); // Update a list of round stats
 }

@@ -5,15 +5,15 @@ import androidx.room.Relation;
 
 import java.util.List;
 
-public class RoundWithRoundStats {
+public class RoundWithRoundStats{
 
     @Embedded
     public Round round;
 
     @Relation(
-            parentColumn = "roundID",
-            entityColumn = "roundStatID"
+            parentColumn = "roundID",   // column in Round
+            entityColumn = "roundID"    // FK column in RoundStat
     )
-    public List<RoundStat> roundRoundStats;
+    public List<RoundStat> roundStats;
 
 }

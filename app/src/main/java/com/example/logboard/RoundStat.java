@@ -1,57 +1,30 @@
 package com.example.logboard;
 
 import androidx.room.Entity;
+import androidx.room.ForeignKey;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity
-public class RoundStat {
-
+// RoundStat entity for storing game stats for each round
+@Entity(foreignKeys = {@ForeignKey(entity = Round.class, parentColumns = "roundID", childColumns = "roundID", onDelete = ForeignKey.CASCADE), @ForeignKey(entity = Player.class, parentColumns = "playerID", childColumns = "playerID", onDelete = ForeignKey.CASCADE)}, indices = {@Index("roundID"), @Index("playerID")})
+public class RoundStat{
+    // constants for game types
     @PrimaryKey(autoGenerate = true)
-    int roundStatID;
+    public int roundStatID;
+    public int roundID;
+    public int playerID;
+    public int seat;          // panel/column position on the game screen
+    public int score;         // points for Domino, Uno and Scrabble or total strokes for Mini Golf
+    public int health;        // MTG life total
+    public String details;    // game-specific extras like Mini Golf strokes per hole
+    public boolean won;
 
-    int roundID; // FK, identifying which round these stats correlate to
-    int playerID; // FK, identifying whose stats these are for the given round
-
-    // And any other stats we can think of to store/record for a round!!! :D
-    int score;
-    int health;
-    boolean won;
-
-    // Empty Constructor
-    public RoundStat(){}
-
-    public RoundStat(int roundID, int playerID, int score, int health, boolean won)
-    {
+    // constructors for RoundStat
+    public RoundStat(int roundID, int playerID, int seat, int score, int health){
         this.roundID = roundID;
         this.playerID = playerID;
+        this.seat = seat;
         this.score = score;
         this.health = health;
-        this.won = won; // i doubt we will start off winning the round, but maybe
-        // the data for the round was entered post-completion
-    }
-
-    // Getters/Setters
-    public int getHealth() {
-        return health;
-    }
-
-    public void setHealth(int health) {
-        this.health = health;
-    }
-
-    public int getScore() {
-        return score;
-    }
-
-    public void setScore(int score) {
-        this.score = score;
-    }
-
-    public boolean isWon() {
-        return won;
-    }
-
-    public void setWon(boolean won) {
-        this.won = won;
     }
 }

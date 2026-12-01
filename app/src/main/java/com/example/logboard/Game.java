@@ -1,71 +1,33 @@
 package com.example.logboard;
 
-import androidx.room.Embedded;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 @Entity
-public class Game {
+public class Game{
+    // constants for game types
+    public static final String TYPE_MTG = "MTG";
+    public static final String TYPE_MINI_GOLF = "MINI_GOLF";
+    public static final String TYPE_DOMINO = "DOMINO";
+    public static final String TYPE_UNO = "UNO";
+    public static final String TYPE_SCRABBLE = "SCRABBLE";
+
     @PrimaryKey(autoGenerate = true)
-    private int gameID;
-    private String gameName;
-    private String gameDescription;
+    public int gameID;
 
-    @Embedded(prefix = "gameStat_")
-    private GameStat gameStat;
+    public String gameName;
+    public String gameType;          // one of the TYPE_ constants: decides which screen opens
+    public String gameDescription;
+    public String fullInstructions;
+    public String iconName;          // drawable name, e.g. "ic_mtg_logo"
+    public boolean favorite;
 
-    @Embedded(prefix = "instructions_")
-    private Instructions instructions;
-
-    public Game(){} // apparently room likes having an empty constructor??? Not sure...
-
-    // Constructor
-    public Game(String gameName, String gameDescription, GameStat gameStat, Instructions instructions)
-    {
+    // constructors
+    public Game(String gameName, String gameType, String gameDescription, String fullInstructions, String iconName){
         this.gameName = gameName;
+        this.gameType = gameType;
         this.gameDescription = gameDescription;
-        this.gameStat = gameStat;
-        this.instructions = instructions;
-    }
-
-    // Getters & Setters
-    public int getGameID() {
-        return gameID;
-    }
-
-    public void setGameID(int gameID) {
-        this.gameID = gameID;
-    }
-
-    public String getGameName() {
-        return gameName;
-    }
-
-    public void setGameName(String gameName) {
-        this.gameName = gameName;
-    }
-
-    public String getGameDescription() {
-        return gameDescription;
-    }
-
-    public void setGameDescription(String gameDescription) {
-        this.gameDescription = gameDescription;
-    }
-
-    public GameStat getGameStat() {
-        return gameStat;
-    }
-
-    public void setGameStat(GameStat gameStat) {
-        this.gameStat = gameStat;
-    }
-
-    public Instructions getInstructions() {
-        return instructions;
-    }
-
-    public void setInstructions(Instructions instructions) {
-        this.instructions = instructions;
+        this.fullInstructions = fullInstructions;
+        this.iconName = iconName;
     }
 }
