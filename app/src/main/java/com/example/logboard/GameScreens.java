@@ -12,7 +12,11 @@ public class GameScreens{
         // Note for Zack: Each game's Activity gets added here as we build it
         if(gameType.equals(Game.TYPE_MTG)) screenClass = MtgGameActivity.class;
 
-        if (gameType.equals(Game.TYPE_MINI_GOLF)) screenClass = MiniGolfGameActivity.class;
+        if(gameType.equals(Game.TYPE_MINI_GOLF)) screenClass = MiniGolfGameActivity.class;
+
+        if(gameType.equals(Game.TYPE_DOMINO)) screenClass = DominoGameActivity.class;
+
+        if (gameType.equals(Game.TYPE_UNO)) screenClass = UnoGameActivity.class;
 
         if(screenClass == null) return null;
 

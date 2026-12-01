@@ -33,6 +33,12 @@
             android:name=".MiniGolfGameActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".DominoGameActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity android:name=".UnoGameActivity" android:exported="false" />
     </application>
 
 </manifest>
