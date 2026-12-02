@@ -79,10 +79,6 @@ public class ProfileActivity extends AppCompatActivity {
 
         header.setBackground(headerBackground);
 
-        ImageView ivAvatar = findViewById(R.id.ivAvatar);
-        ivAvatar.setBackgroundTintList(ColorStateList.valueOf(Color.WHITE));
-        ivAvatar.setImageTintList(ColorStateList.valueOf(player.playerColor));
-
         // Get game records
         List<GameRecord> gameRecords = database.playerDAO().getGameRecords(player.playerID);
         int totalWins = 0;
@@ -92,13 +88,17 @@ public class ProfileActivity extends AppCompatActivity {
             totalPlayed += gameRecord.played;
         }
 
-        // Set player summary
-        TextView tvPlayerSummary = findViewById(R.id.tvPlayerSummary);
-        tvPlayerSummary.setText(totalWins + (totalWins == 1 ? " win" : " wins") + " · " + totalPlayed + (totalPlayed == 1 ? " game" : " games"));
+        ImageView ivAvatar = findViewById(R.id.ivAvatar);
+        ivAvatar.setImageTintList(ColorStateList.valueOf(player.playerColor));
+
+        int winRate = totalPlayed == 0 ? 0 : Math.round(100f * totalWins / totalPlayed);
+        setStat(R.id.statWins, String.valueOf(totalWins), totalWins == 1 ? "Win" : "Wins");
+        setStat(R.id.statGames, String.valueOf(totalPlayed), totalPlayed == 1 ? "Game" : "Games");
+        setStat(R.id.statWinRate, totalPlayed == 0 ? "—" : winRate + "%", "Win Rate");
 
         RecyclerView rvGameRecords = findViewById(R.id.rvGameRecords);
         rvGameRecords.setLayoutManager(new LinearLayoutManager(this));
-        rvGameRecords.setAdapter(new GameRecordAdapter(gameRecords));
+        rvGameRecords.setAdapter(new GameRecordAdapter(gameRecords, player.playerColor));
         findViewById(R.id.tvNoGames).setVisibility(gameRecords.isEmpty() ? View.VISIBLE : View.GONE);
 
         findViewById(R.id.btnBack).setOnClickListener(clickedView -> finish());
@@ -118,5 +118,14 @@ public class ProfileActivity extends AppCompatActivity {
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
+    }
+
+    // Set stat block values
+    private void setStat(int statBlockId, String value, String label) {
+        View statBlock = findViewById(statBlockId);
+        TextView tvStatValue = statBlock.findViewById(R.id.tvStatValue);
+        TextView tvStatLabel = statBlock.findViewById(R.id.tvStatLabel);
+        tvStatValue.setText(value);
+        tvStatLabel.setText(label);
     }
 }

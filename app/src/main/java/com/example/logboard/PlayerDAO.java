@@ -34,7 +34,7 @@ public interface PlayerDAO{
     List<PlayerWithWins> getLeaderboard();
 
     // DAO for GameRecord entity
-    @Query("SELECT Game.gameName AS gameName, " + "SUM(RoundStat.won) AS wins, " + "COUNT(*) AS played " + "FROM RoundStat " +
+    @Query("SELECT Game.gameName AS gameName, " + "Game.iconName AS iconName, " + "SUM(RoundStat.won) AS wins, " + "COUNT(*) AS played " + "FROM RoundStat " +
             "JOIN Round ON Round.roundID = RoundStat.roundID AND Round.completed = 1 " + "JOIN Game ON Game.gameID = Round.gameID " +
             "WHERE RoundStat.playerID = :playerID " + "GROUP BY Game.gameID " + "ORDER BY wins DESC, Game.gameName")
     List<GameRecord> getGameRecords(int playerID);

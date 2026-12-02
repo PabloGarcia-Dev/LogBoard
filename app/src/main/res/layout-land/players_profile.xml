@@ -71,13 +71,13 @@
 
             <ImageView
                 android:id="@+id/ivAvatar"
-                android:layout_width="80dp"
-                android:layout_height="80dp"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
                 android:background="@drawable/bg_circle"
-                android:padding="16dp"
+                android:backgroundTint="#FFFFFF"
+                android:padding="14dp"
                 android:src="@drawable/ic_baseline_person_24"
-                android:contentDescription="Player avatar"
-                app:tint="@color/lb_cyan" />
+                android:contentDescription="Player avatar" />
 
             <TextView
                 android:id="@+id/tvPlayerName"
@@ -91,15 +91,32 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvPlayerSummary"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="0 wins · 0 games"
-            android:textColor="@color/lb_navy"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/statWins"
+                layout="@layout/view_stat_block" />
+
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="0dp" />
+
+            <include
+                android:id="@+id/statGames"
+                layout="@layout/view_stat_block" />
+
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="0dp" />
+
+            <include
+                android:id="@+id/statWinRate"
+                layout="@layout/view_stat_block" />
+        </LinearLayout>
 
         <Space
             android:layout_width="match_parent"
