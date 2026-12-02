@@ -8,11 +8,21 @@
     android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <View
+    <FrameLayout
         android:id="@+id/viewHeaderBand"
         android:layout_width="match_parent"
         android:layout_height="@dimen/header_band_height"
-        android:background="#5DA2CE" />
+        android:background="#5DA2CE">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="14dp"
+            android:adjustViewBounds="true"
+            android:src="@drawable/logo_title_trimmed"
+            android:contentDescription="LogBoard" />
+    </FrameLayout>
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragment_container"

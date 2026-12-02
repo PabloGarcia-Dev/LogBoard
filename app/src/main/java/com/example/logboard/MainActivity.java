@@ -39,8 +39,8 @@ public class MainActivity extends AppCompatActivity {
                 headerBand.setLayoutParams(bandParams);
             }
 
-            if(sideBand != null){
-                int minimumBandWidth = (int) (24 * getResources().getDisplayMetrics().density);
+            if (sideBand != null) {
+                int minimumBandWidth = (int) (80 * getResources().getDisplayMetrics().density);
                 ViewGroup.LayoutParams sideBandParams = sideBand.getLayoutParams();
                 sideBandParams.width = Math.max(systemBars.right, minimumBandWidth);
                 sideBand.setLayoutParams(sideBandParams);
